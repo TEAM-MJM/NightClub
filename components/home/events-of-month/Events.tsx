@@ -5,12 +5,28 @@ import { Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import Image from "next/image";
-import { Suspense, useState } from "react";
+// useRef
+import { Suspense, useRef, useState } from "react";
 import EventCard from "../event-card/Event-card";
 import { EventItem } from "@/lib/types";
 
 const Events = ({ events }: { events: EventItem[] }) => {
   const [activeCard, setActiveCard] = useState<number | null>(null);
+  //swiper ref
+  const swiperRef = useRef<any>(null);
+
+  //handle card click
+  const handleCardClick = (cardId: number | null) => {
+    setActiveCard(cardId);
+    const swiper = swiperRef.current?.swiper;
+    if (swiper) {
+      if (cardId !== null) {
+        swiper.autoplay.pause();
+      } else {
+        swiper.autoplay.resume();
+      }
+    }
+  };
 
   return (
     <Suspense
@@ -28,6 +44,8 @@ const Events = ({ events }: { events: EventItem[] }) => {
     >
       <section className="px-4 max-w-[708px] lg:max-w-[1440px] mx-auto">
         <Swiper
+          // ref
+          ref={swiperRef}
           modules={[Pagination, Autoplay]}
           spaceBetween={24}
           slidesPerView={1}
@@ -47,7 +65,8 @@ const Events = ({ events }: { events: EventItem[] }) => {
         >
           {events?.map((event) => (
             <SwiperSlide key={event.id} className="pb-16">
-              <EventCard event={event} activeCard={activeCard} setActiveCard={setActiveCard} />
+              {/* setActiveCard = handleCardClick */}
+              <EventCard event={event} activeCard={activeCard} setActiveCard={handleCardClick} />
             </SwiperSlide>
           ))}
         </Swiper>

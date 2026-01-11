@@ -112,7 +112,8 @@ const EventCard = ({
                 variants={borderLineVariants}
                 className="absolute top-0 left-0 w-full border-t-2 border-primary origin-left"
               />
-              <Link href="/book-table">
+              {/* ?date=${encodeURIComponent(event.date) */}
+              <Link href={`/book-table?date=${encodeURIComponent(event.date)}`}>
                 <motion.button
                   variants={contentVariants2}
                   className="absolute sm:top-1/3 sm:right-1/2 top-5 right-5 bg-primary text-white text-sm w-fit px-6 py-4 transform sm:translate-x-1/2 rounded-sm cursor-pointer hover:scale-105 transition-[scale] duration-300 active:scale-95"

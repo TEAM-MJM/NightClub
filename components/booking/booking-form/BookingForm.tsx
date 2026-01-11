@@ -10,6 +10,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 interface BookingFormProps {
   tableId?: number;
@@ -18,6 +19,10 @@ interface BookingFormProps {
 const BookingForm = ({ tableId }: BookingFormProps) => {
   const [state, postReservation] = useActionState(submitForm, { error: {} });
   console.log("State", state);
+  // useSearchParams
+  const searchParams = useSearchParams();
+  // if date in searchParams, pass it to DatePicker as initial value
+  const initialDate = searchParams.get("date") ? new Date(searchParams.get("date") as string) : null;
   return (
     <section className="mt-5 md:mt-1 mx-5 xl:mx-0">
       <h2 className="uppercase text-2xl mb-8">Book a Table</h2>
@@ -44,7 +49,8 @@ const BookingForm = ({ tableId }: BookingFormProps) => {
         <div>
           {state.error?.yourDate && <p className="text-red-500">{state.error.yourDate}</p>}
           {/* <input type="date" name="yourDate" placeholder="Select Date" defaultValue={!state.success ? state.yourDate : ""} className="border px-3 py-6 w-full"></input> */}
-          <DatePicker state={state} />
+          {/* add init */}
+          <DatePicker state={state} init={initialDate}/>
         </div>
         <div>
           {state.error?.yourTel && <p className="text-red-500">{state.error.yourTel}</p>}
@@ -60,9 +66,11 @@ const BookingForm = ({ tableId }: BookingFormProps) => {
   );
 };
 
-export function DatePicker({ state }: { state: any }) {
+// add init
+export function DatePicker({ state, init }: { state: any; init: Date | null }) {
   const [open, setOpen] = React.useState(false);
-  const [date, setDate] = React.useState<Date | undefined>(undefined);
+  // add init
+  const [date, setDate] = React.useState<Date | undefined>(init ?? undefined);
   return (
     <div className="flex flex-col gap-3 h-full">
       <Popover open={open} onOpenChange={setOpen}>
